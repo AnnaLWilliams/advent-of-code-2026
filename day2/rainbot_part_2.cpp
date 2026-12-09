@@ -73,7 +73,7 @@ int main() {
             }
             else
             {
-                distanceBetweenColors += (nextPos + 6) - currentPos;
+                distanceBetweenColors += (nextPos + VALID_CHARS.length()) - currentPos;
             }
 
             currentPos = nextPos;
@@ -82,5 +82,5 @@ int main() {
 
 
 
-    cout << (characterCount - (charactersFound.length() - 1)) * 6 + distanceBetweenColors <<'\n';
+    cout << (characterCount - (charactersFound.length() - 1)) * VALID_CHARS.length() + distanceBetweenColors <<'\n';
 }

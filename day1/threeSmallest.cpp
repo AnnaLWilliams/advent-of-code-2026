@@ -24,6 +24,8 @@ int main() {
         }
     }
 
+    fin.close();
+
     tuple<int,int> topThree[4] = {{0,1000000},{0,1000000},{0,1000000},{0,1000000}};
 
     map<int,int>::iterator mapIndex;

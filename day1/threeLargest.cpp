@@ -24,6 +24,8 @@ int main() {
         }
     }
 
+    fin.close();
+
     tuple<int,int> topThree[4] = {{0,0},{0,0},{0,0},{0,0}};
 
     map<int,int>::iterator mapIndex;
@@ -53,5 +55,4 @@ int main() {
     }
 
     cout << to_string( get<0>(topThree[1]) * get<0>(topThree[2]) * get<0>(topThree[3])) << "\n";
-    
 }

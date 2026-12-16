@@ -1,5 +1,7 @@
 #include <iostream>
 #include <fstream>
+#include <vector>
+#include <string>
 
 using namespace std;
 
@@ -22,10 +24,71 @@ int main()
 
     int sum = 0;
     string barcode;
+
+    //For each line in the input
     while (getline(fin, barcode))
     {
-        cout << barcode << '\n';
+        //This is the origonal length of the barcode before editing
+        int barcodeLength = barcode.length();
+
+        //For each possible substring length
+        for (int subLength = 1; subLength <= barcode.length(); subLength++)
+        {
+            bool isValidInstruction;
+            //for each position that substring can take
+            for(int subPos = 0; subPos < subLength; subPos++)
+            {
+                //Get all the substrings
+                vector<string> substrings;
+
+                isValidInstruction = true;
+
+                //for each valid substring starting at the subpos index
+                for(int stringCollecting = subPos; stringCollecting + subLength <= barcode.length(); stringCollecting += subLength)
+                {
+                    substrings.push_back(barcode.substr(stringCollecting, subLength));
+                }
+
+                //Check that no substrings have a mismatched non "?" character in the same position 
+                for(int substringIndex = 0; substringIndex < subLength && isValidInstruction; substringIndex++)
+                {
+                    char firstCharacterFound = '*';
+                    for (int subVectorIndex = 0; subVectorIndex < substrings.size() && isValidInstruction; subVectorIndex++)
+                    {
+                        if(substrings.at(subVectorIndex).at(substringIndex) != '?')
+                        {
+                            if (firstCharacterFound == '*')
+                            {
+                                firstCharacterFound = substrings.at(subVectorIndex).at(substringIndex);
+                            }
+                            else if (substrings.at(subVectorIndex).at(substringIndex) != firstCharacterFound)
+                            {
+                                isValidInstruction = false;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if(isValidInstruction)
+                {
+                    sum += subLength;
+                    break;
+                }
+            }
+
+            if(isValidInstruction)
+            {
+                break;
+            }
+            
+            //Edit the string to add a '?' to each side of the barcode 
+            barcode = "?" + barcode + "?";
+
+        } 
     }
 
     fin.close();
+
+    return 0;
 }

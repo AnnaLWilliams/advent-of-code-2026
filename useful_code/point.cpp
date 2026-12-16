@@ -1,11 +1,10 @@
 #include "point.h"
 
-point::point(int x, int y, string sData, int iData)
+point::point(int x, int y, string data)
 {
     point::x = x;
     point::y = y;
-    point::sData = sData;
-    point::iData = iData;
+    point::data = data;
 }
 
 point::~point()
@@ -24,10 +23,10 @@ int point::getY()
 
 string point::getSData()
 {
-    return point::sData;
+    return point::data;
 }
 
-int point::getIData()
+bool point::isPointEqual(point compare)
 {
-    return point::iData;
+    return point::x == compare.getX() && point::y == compare.getY();
 }

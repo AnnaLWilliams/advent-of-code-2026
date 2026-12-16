@@ -7,13 +7,12 @@ class point
 private:
     int x;
     int y;
-    string sData;
-    int iData;
+    string data;
 public:
-    point(int x, int y, string sData = "", int iData = -1);
+    point(int x, int y, string data = "");
     ~point();
     int getX();
     int getY();
     string getSData();
-    int getIData();
+    bool isPointEqual(point compare);
 };

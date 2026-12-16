@@ -28,7 +28,7 @@ int main()
     //For each line in the input
     while (getline(fin, barcode))
     {
-        //This is the origonal length of the barcode before editing
+        //This is the original length of the barcode before editing
         int barcodeLength = barcode.length();
 
         //For each possible substring length

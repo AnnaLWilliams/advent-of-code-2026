@@ -44,7 +44,7 @@ int main()
     {
         sum += uniqueResults[sumIndex];
     }
-    cout << sum;
+    cout << sum << '\n';
 
     return 0;
 }
@@ -86,8 +86,8 @@ void RecursiveButtonSearch(int depth, int currentValue, vector<int>* uniqueResul
             string sReplace(1, commands->at(commandIndex).at(3));
             regex convertPattern(sPattern);
             sValue = regex_replace(sValue, convertPattern, sReplace);
-
-            CheckForNewNumber(stoi(sValue), uniqueResultsPtr);
+            newValue = stoi(sValue); 
+            CheckForNewNumber(newValue, uniqueResultsPtr);
             RecursiveButtonSearch(depth + 1, newValue, uniqueResultsPtr, commands, commandIndex);
         }
         else if (commands->at(commandIndex) == "oct" && currentValue >= 8) //convert the current value to its octal representation
@@ -105,14 +105,11 @@ void RecursiveButtonSearch(int depth, int currentValue, vector<int>* uniqueResul
             CheckForNewNumber(newValue, uniqueResultsPtr);
             RecursiveButtonSearch(depth + 1, newValue, uniqueResultsPtr, commands, commandIndex);
         }
-        else if (commands->at(commandIndex) == "bksp" && commands->at(lastCommand).length() != 1) //pop the last value off the stack
+        else if (commands->at(commandIndex) == "bksp" && commands->at(lastCommand).length() != 1 && currentValue != 0) //pop the last value off the stack
         {
-            if (currentValue != 0)
-            {
-                newValue = (int)(currentValue / 10);
-                CheckForNewNumber(newValue, uniqueResultsPtr);
-                RecursiveButtonSearch(depth + 1, newValue, uniqueResultsPtr, commands, commandIndex);
-            }
+            newValue = (int)(currentValue / 10);
+            CheckForNewNumber(newValue, uniqueResultsPtr);
+            RecursiveButtonSearch(depth + 1, newValue, uniqueResultsPtr, commands, commandIndex);
         }
         
     }
